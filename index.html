@@ -1,0 +1,1691 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>2027 春节相亲市场定位 · 9维深度自测</title>
+<style>
+  :root {
+    --bg: #FAF6F1;
+    --surface: #FFFFFF;
+    --surface-soft: #F4ECE3;
+    --ink: #231E1C;
+    --ink-2: #5D534E;
+    --ink-3: #8E837D;
+    --rose: #B54D52;
+    --rose-deep: #8F373C;
+    --rose-soft: #F9EAEA;
+    --gold: #B98A4E;
+    --gold-soft: #FBF4E8;
+    --sage: #2E6453;
+    --sage-soft: #EBF4F0;
+    --border: #E8DFD5;
+    --shadow: 0 12px 32px rgba(56, 36, 26, 0.07);
+    --radius: 20px;
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: radial-gradient(circle at top right, #F6E6E2 0%, #FAF6F1 42%, #F3ECE4 100%);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    min-height: 100vh;
+    line-height: 1.6;
+  }
+
+  .app {
+    max-width: 480px;
+    margin: 0 auto;
+    min-height: 100vh;
+    padding: 18px 16px 40px;
+    position: relative;
+  }
+
+  .screen { display: none; animation: fadeUp 0.36s ease; }
+  .screen.active { display: block; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--rose);
+    background: var(--rose-soft);
+    border: 1px solid rgba(181, 77, 82, 0.22);
+    padding: 5px 12px;
+    border-radius: 999px;
+  }
+
+  .hero-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 26px;
+    padding: 28px 22px 24px;
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-card::before {
+    content: "";
+    position: absolute;
+    top: -48px;
+    right: -48px;
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(181, 77, 82, 0.14), transparent 70%);
+    pointer-events: none;
+  }
+
+  h1.brand-title {
+    margin: 14px 0 8px;
+    font-family: "Songti SC", "STSong", "Noto Serif SC", Georgia, serif;
+    font-size: 29px;
+    line-height: 1.28;
+    font-weight: 800;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+  }
+
+  .brand-title span { color: var(--rose); }
+
+  .subtitle {
+    margin: 0 0 20px;
+    font-size: 14px;
+    color: var(--ink-2);
+  }
+
+  .dim-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin: 16px 0 22px;
+  }
+
+  .dim-pill {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 9px 6px;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-2);
+  }
+
+  .dim-pill small {
+    display: block;
+    font-size: 10px;
+    font-weight: 500;
+    color: var(--gold);
+    margin-bottom: 2px;
+  }
+
+  .form-block { margin-bottom: 16px; }
+  .form-label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+
+  .gender-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .gender-btn {
+    border: 1.5px solid var(--border);
+    background: var(--bg);
+    border-radius: 14px;
+    padding: 12px 10px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink-2);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: center;
+  }
+
+  .gender-btn.selected {
+    border-color: var(--rose);
+    background: var(--rose-soft);
+    color: var(--rose-deep);
+    box-shadow: 0 4px 12px rgba(181, 77, 82, 0.12);
+  }
+
+  .nick-input {
+    width: 100%;
+    border: 1.5px solid var(--border);
+    background: var(--bg);
+    border-radius: 14px;
+    padding: 12px 14px;
+    font-size: 14px;
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .nick-input:focus { border-color: var(--rose); background: #fff; }
+
+  .primary-btn {
+    width: 100%;
+    border: none;
+    background: linear-gradient(135deg, #BD5257 0%, #96383D 100%);
+    color: #fff;
+    font-size: 16px;
+    font-weight: 700;
+    padding: 15px 20px;
+    border-radius: 16px;
+    cursor: pointer;
+    box-shadow: 0 10px 22px rgba(150, 56, 61, 0.25);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    letter-spacing: 0.03em;
+  }
+  .primary-btn:active { transform: scale(0.985); }
+
+  .secondary-btn {
+    width: 100%;
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 15px;
+    font-weight: 600;
+    padding: 13px 18px;
+    border-radius: 16px;
+    cursor: pointer;
+  }
+
+  .meta-strip {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px dashed var(--border);
+    font-size: 12px;
+    color: var(--ink-3);
+  }
+
+  /* Quiz Screen */
+  .quiz-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+
+  .back-link {
+    background: none;
+    border: none;
+    color: var(--ink-2);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 6px 0;
+  }
+  .back-link:disabled { opacity: 0.35; cursor: not-allowed; }
+
+  .q-counter {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--rose);
+  }
+
+  .progress-track {
+    width: 100%;
+    height: 7px;
+    background: #EAE0D6;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 18px;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 4%;
+    background: linear-gradient(90deg, var(--gold), var(--rose));
+    border-radius: 999px;
+    transition: width 0.28s ease;
+  }
+
+  .q-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 24px 20px 22px;
+    box-shadow: var(--shadow);
+  }
+
+  .q-dim-tag {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--gold);
+    background: var(--gold-soft);
+    padding: 4px 10px;
+    border-radius: 8px;
+    margin-bottom: 12px;
+  }
+
+  .q-title {
+    margin: 0 0 8px;
+    font-size: 19px;
+    line-height: 1.42;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .q-hint {
+    margin: 0 0 18px;
+    font-size: 12.5px;
+    color: var(--ink-3);
+  }
+
+  .opt-list {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+  }
+
+  .opt-btn {
+    width: 100%;
+    text-align: left;
+    background: var(--bg);
+    border: 1.5px solid var(--border);
+    border-radius: 15px;
+    padding: 14px 15px;
+    cursor: pointer;
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    transition: all 0.18s ease;
+  }
+
+  .opt-btn:hover { border-color: rgba(181, 77, 82, 0.45); }
+  .opt-btn.picked {
+    border-color: var(--rose);
+    background: var(--rose-soft);
+    transform: translateX(2px);
+  }
+
+  .opt-letter {
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #fff;
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink-2);
+    margin-top: 1px;
+  }
+
+  .opt-btn.picked .opt-letter {
+    background: var(--rose);
+    border-color: var(--rose);
+    color: #fff;
+  }
+
+  .opt-text {
+    font-size: 14.5px;
+    line-height: 1.45;
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  /* Loading Screen */
+  .loading-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 26px;
+    padding: 56px 24px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    margin-top: 40px;
+  }
+
+  .spinner {
+    width: 48px;
+    height: 48px;
+    border: 3px solid var(--rose-soft);
+    border-top-color: var(--rose);
+    border-radius: 50%;
+    margin: 0 auto 18px;
+    animation: spin 0.9s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* Result Screen */
+  .result-hero {
+    background: linear-gradient(155deg, #2B2220 0%, #3F2A2A 58%, #593336 100%);
+    color: #FFF9F4;
+    border-radius: 26px;
+    padding: 24px 20px 22px;
+    box-shadow: 0 16px 36px rgba(43, 34, 32, 0.24);
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 14px;
+  }
+
+  .result-hero::after {
+    content: "";
+    position: absolute;
+    right: -36px;
+    bottom: -36px;
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(217, 169, 108, 0.26), transparent 70%);
+    pointer-events: none;
+  }
+
+  .tier-badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #F3D4A6;
+    background: rgba(243, 212, 166, 0.14);
+    border: 1px solid rgba(243, 212, 166, 0.35);
+    padding: 4px 12px;
+    border-radius: 999px;
+  }
+
+  .archetype-title {
+    margin: 12px 0 6px;
+    font-family: "Songti SC", "STSong", "Noto Serif SC", Georgia, serif;
+    font-size: 27px;
+    line-height: 1.25;
+    font-weight: 800;
+    color: #FFFFFF;
+  }
+
+  .score-row {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin: 14px 0 12px;
+    padding: 12px 14px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 16px;
+  }
+
+  .big-score {
+    font-size: 36px;
+    font-weight: 800;
+    line-height: 1;
+    color: #F7D7A8;
+  }
+  .big-score small { font-size: 14px; font-weight: 500; opacity: 0.8; }
+
+  .percentile-txt {
+    font-size: 13px;
+    line-height: 1.45;
+    color: rgba(255, 249, 244, 0.88);
+  }
+
+  .verdict-text {
+    margin: 0;
+    font-size: 13.5px;
+    line-height: 1.65;
+    color: rgba(255, 249, 244, 0.9);
+  }
+
+  .section-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 20px 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 14px;
+  }
+
+  .sec-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+
+  .sec-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+
+  .sec-tag {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+  }
+  .tag-sage { background: var(--sage-soft); color: var(--sage); }
+  .tag-rose { background: var(--rose-soft); color: var(--rose); }
+  .tag-gold { background: var(--gold-soft); color: var(--gold); }
+
+  .radar-wrap {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin: 2px 0 12px;
+  }
+
+  .bars-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+
+  .bar-item {
+    display: grid;
+    grid-template-columns: 84px 1fr 34px;
+    align-items: center;
+    gap: 10px;
+    font-size: 12.5px;
+  }
+  .bar-name { font-weight: 600; color: var(--ink-2); }
+  .bar-track {
+    height: 8px;
+    background: var(--surface-soft);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #C79458, #B54D52);
+  }
+  .bar-fill.top { background: linear-gradient(90deg, #3D806B, #2E6453); }
+  .bar-fill.low { background: linear-gradient(90deg, #D98A6C, #C4534D); }
+  .bar-val { text-align: right; font-weight: 700; color: var(--ink); }
+
+  .insight-item {
+    padding: 13px 14px;
+    border-radius: 15px;
+    margin-bottom: 10px;
+  }
+  .insight-item:last-child { margin-bottom: 0; }
+  .insight-item.strength {
+    background: var(--sage-soft);
+    border: 1px solid rgba(46, 100, 83, 0.16);
+  }
+  .insight-item.warning {
+    background: var(--rose-soft);
+    border: 1px solid rgba(181, 77, 82, 0.18);
+  }
+  .insight-item.tip {
+    background: var(--gold-soft);
+    border: 1px solid rgba(185, 138, 78, 0.22);
+  }
+
+  .insight-head {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 4px;
+    color: var(--ink);
+  }
+  .insight-body {
+    font-size: 13px;
+    color: var(--ink-2);
+    line-height: 1.58;
+  }
+
+  .match-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .match-box {
+    border-radius: 16px;
+    padding: 14px;
+  }
+  .match-box.ideal {
+    background: #F1F7F4;
+    border: 1px solid rgba(46, 100, 83, 0.22);
+  }
+  .match-box.redline {
+    background: #FDF1F1;
+    border: 1px solid rgba(181, 77, 82, 0.22);
+  }
+  .match-box h4 {
+    margin: 0 0 8px;
+    font-size: 14px;
+    font-weight: 800;
+  }
+  .match-box.ideal h4 { color: var(--sage); }
+  .match-box.redline h4 { color: var(--rose-deep); }
+  .match-box ul {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 13px;
+    color: var(--ink-2);
+  }
+  .match-box li { margin-bottom: 5px; }
+
+  .action-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 16px;
+  }
+
+  .disclaimer {
+    margin-top: 18px;
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.65);
+    border: 1px solid var(--border);
+    font-size: 11.5px;
+    color: var(--ink-3);
+    line-height: 1.55;
+    text-align: center;
+  }
+
+  /* Poster Modal */
+  .modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(20, 14, 12, 0.78);
+    backdrop-filter: blur(4px);
+    z-index: 999;
+    padding: 18px 16px;
+    overflow-y: auto;
+    align-items: center;
+    justify-content: center;
+  }
+  .modal-backdrop.open { display: flex; }
+
+  .modal-panel {
+    width: 100%;
+    max-width: 400px;
+    background: #fff;
+    border-radius: 22px;
+    padding: 16px;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+  }
+
+  .modal-panel img {
+    width: 100%;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    display: block;
+    margin-bottom: 12px;
+  }
+
+  .modal-note {
+    font-size: 12.5px;
+    color: var(--ink-2);
+    margin: 0 0 12px;
+  }
+
+  .modal-btns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- SCREEN 1: LANDING -->
+  <section id="screen-start" class="screen active">
+    <div class="hero-card">
+      <div class="eyebrow">2027 婚恋市场客观参考 · 9 维 24 题</div>
+      <h1 class="brand-title">春节相亲市场定位<br><span>与择偶底线自测</span></h1>
+      <p class="subtitle">
+        拒绝介绍人模糊画饼和单一条件焦虑。从客观底盘到亲密边界，3 分钟生成你的 9 维雷达图、防被 PUA 提醒与专属择偶画像卡。
+      </p>
+
+      <div class="dim-grid">
+        <div class="dim-pill"><small>01</small>年龄窗口</div>
+        <div class="dim-pill"><small>02</small>学历认知</div>
+        <div class="dim-pill"><small>03</small>收入底盘</div>
+        <div class="dim-pill"><small>04</small>家庭边界</div>
+        <div class="dim-pill"><small>05</small>外形气场</div>
+        <div class="dim-pill"><small>06</small>情绪亲密</div>
+        <div class="dim-pill"><small>07</small>生活消费</div>
+        <div class="dim-pill"><small>08</small>社交行动</div>
+        <div class="dim-pill"><small>09</small>预期校准</div>
+      </div>
+
+      <div class="form-block">
+        <label class="form-label">选择你的测评视角</label>
+        <div class="gender-row">
+          <button type="button" class="gender-btn selected" data-gender="female" onclick="selectGender('female', this)">👩 女生视角</button>
+          <button type="button" class="gender-btn" data-gender="male" onclick="selectGender('male', this)">👨 男生视角</button>
+        </div>
+      </div>
+
+      <div class="form-block">
+        <label class="form-label" for="nicknameInput">你的昵称（选填 · 印在专属结果海报上）</label>
+        <input id="nicknameInput" class="nick-input" type="text" maxlength="14" placeholder="例如：清醒小鹿 / 29岁射手座">
+      </div>
+
+      <button type="button" class="primary-btn" onclick="startQuiz()">开始 3 分钟客观自测 →</button>
+
+      <div class="meta-strip">
+        <span>🔒 100% 本地计算</span>
+        <span>📊 9维雷达+画像</span>
+        <span>🖼️ 支持存3:4海报</span>
+      </div>
+    </div>
+
+    <div class="disclaimer">
+      本测评基于日常婚恋与人际相处维度设计，仅供自我认知与趣味参考，不构成专业心理诊断，也不定义任何人的全部人生价值。
+    </div>
+  </section>
+
+  <!-- SCREEN 2: QUIZ -->
+  <section id="screen-quiz" class="screen">
+    <div class="quiz-header">
+      <button type="button" id="btnPrev" class="back-link" onclick="prevQuestion()">← 上一题</button>
+      <div class="q-counter" id="qCounter">1 / 24</div>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-dim-tag" id="qDimTag">维度 01 · 年龄与婚恋节奏</div>
+      <h2 class="q-title" id="qTitle">题目加载中...</h2>
+      <p class="q-hint" id="qHint">请按真实状态作答，无好坏之分</p>
+      <div class="opt-list" id="optList"></div>
+    </div>
+  </section>
+
+  <!-- SCREEN 3: LOADING -->
+  <section id="screen-loading" class="screen">
+    <div class="loading-box">
+      <div class="spinner"></div>
+      <h3 style="margin:0 0 8px;font-size:18px;">正在生成 9 维定位模型...</h3>
+      <p style="margin:0;font-size:13.5px;color:var(--ink-2);">正在交叉比对你的客观底盘、边界感与择偶预期偏差</p>
+    </div>
+  </section>
+
+  <!-- SCREEN 4: RESULT -->
+  <section id="screen-result" class="screen">
+    <div class="result-hero">
+      <div class="tier-badge" id="resTierBadge">S 级定位</div>
+      <div class="archetype-title" id="resArchetype">清醒稀缺型</div>
+      <div style="font-size:12.5px;color:rgba(255,249,244,0.72);" id="resSubline">专属报告 · 2027 春节相亲参考</div>
+
+      <div class="score-row">
+        <div class="big-score"><span id="resTotalScore">82</span><small> / 100</small></div>
+        <div class="percentile-txt" id="resPercentile">综合底盘超越约 84% 同龄相亲池参与者</div>
+      </div>
+      <p class="verdict-text" id="resVerdict"></p>
+    </div>
+
+    <div class="section-card">
+      <div class="sec-head">
+        <h3 class="sec-title">📊 9 维相亲竞争力雷达</h3>
+        <span class="sec-tag tag-gold">客观综合分</span>
+      </div>
+      <div class="radar-wrap" id="radarWrap"></div>
+      <div class="bars-list" id="barsList"></div>
+    </div>
+
+    <div class="section-card">
+      <div class="sec-head">
+        <h3 class="sec-title">💎 你的 3 大核心加分项</h3>
+        <span class="sec-tag tag-sage">自带隐性溢价</span>
+      </div>
+      <div id="strengthList"></div>
+    </div>
+
+    <div class="section-card">
+      <div class="sec-head">
+        <h3 class="sec-title">🛡️ 易被拿捏的 2 个隐性短板</h3>
+        <span class="sec-tag tag-rose">防被 PUA 提醒</span>
+      </div>
+      <div id="warningList"></div>
+    </div>
+
+    <div class="section-card">
+      <div class="sec-head">
+        <h3 class="sec-title">🎯 理想型 vs 底线型画像</h3>
+        <span class="sec-tag tag-gold">择偶过滤卡</span>
+      </div>
+      <div class="match-grid">
+        <div class="match-box ideal">
+          <h4>✅ 理想适配型（遇到建议重点推进）</h4>
+          <ul id="idealList"></ul>
+        </div>
+        <div class="match-box redline">
+          <h4>🚫 绝对底线雷区（见一面即止损）</h4>
+          <ul id="redlineList"></ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-card">
+      <div class="sec-head">
+        <h3 class="sec-title">🧧 2027 春节相亲 3 条破局建议</h3>
+        <span class="sec-tag tag-sage">可直接照做</span>
+      </div>
+      <div id="tipsList"></div>
+    </div>
+
+    <div class="action-stack">
+      <button type="button" class="primary-btn" onclick="openPosterModal()">📸 生成 3:4 高清结果海报（存图晒小红书）</button>
+      <button type="button" class="secondary-btn" onclick="restartQuiz()">🔄 重新自测 / 帮闺蜜或对象测一次</button>
+    </div>
+
+    <div class="disclaimer">
+      温馨提示：本测评为基于社交与婚恋日常维度的趣味自评参考工具，仅供自我认知、闺蜜互动与择偶思路梳理，不构成专业心理或医疗诊断。
+    </div>
+  </section>
+
+</div>
+
+<!-- POSTER MODAL -->
+<div class="modal-backdrop" id="posterModal" onclick="if(event.target===this) closePosterModal()">
+  <div class="modal-panel">
+    <img id="posterImg" alt="专属结果海报">
+    <p class="modal-note">📱 手机端可<strong>长按上方图片</strong>保存到相册，或点击下方一键下载</p>
+    <div class="modal-btns">
+      <button type="button" class="primary-btn" style="padding:12px;font-size:14px;" onclick="downloadPoster()">保存高清海报</button>
+      <button type="button" class="secondary-btn" style="padding:12px;font-size:14px;" onclick="closePosterModal()">返回报告</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const DIMS = [
+  { key: 'age',       name: '年龄窗口', short: '年龄窗口', weight: 0.10 },
+  { key: 'edu',       name: '学历认知', short: '学历认知', weight: 0.11 },
+  { key: 'wealth',    name: '收入底盘', short: '收入底盘', weight: 0.14 },
+  { key: 'family',    name: '家庭边界', short: '家庭边界', weight: 0.12 },
+  { key: 'look',      name: '外形气场', short: '外形气场', weight: 0.11 },
+  { key: 'eq',        name: '情绪亲密', short: '情绪亲密', weight: 0.13 },
+  { key: 'lifestyle', name: '生活消费', short: '生活消费', weight: 0.10 },
+  { key: 'action',    name: '社交行动', short: '社交行动', weight: 0.09 },
+  { key: 'calib',     name: '预期校准', short: '预期校准', weight: 0.10 }
+];
+
+const QUESTIONS = [
+  // 1. 年龄窗口
+  {
+    dim: 'age', tag: '维度 01 · 年龄与婚恋节奏',
+    q: '你目前的年龄段与所处的婚恋窗口更接近哪一项？',
+    hint: '相亲市场存在客观时间窗口，但它只是 9 维之一',
+    opts: [
+      { t: '24–27 岁，时间从容，属于选择面最宽的阶段', s: 94, flag: 'prime_age' },
+      { t: '28–31 岁，工作与自我认知成熟，精准筛选效率最高', s: 82, flag: 'mature_age' },
+      { t: '32–35 岁，常规相亲池略收窄，但核心实力权重上升', s: 66, flag: 'age_pressure' },
+      { t: '23 岁以下或 36 岁以上，更适合非传统熟人/兴趣圈脱单', s: 62, flag: 'niche_age' }
+    ]
+  },
+  {
+    dim: 'age', tag: '维度 01 · 年龄与婚恋节奏',
+    q: '你对“什么时候结婚”的真实内心紧迫感是？',
+    hint: '节奏是否自洽，决定了你容不容易被催婚带偏',
+    opts: [
+      { t: '有清晰规划（1–2 年内），但不为赶时间凑合将就', s: 92 },
+      { t: '顺其自然，遇到真正同频的人再谈结婚，单身也能过很好', s: 84 },
+      { t: '嘴上说不急，但家里一催或看到同龄人结婚就隐隐焦虑', s: 58, flag: 'anxious_pace' },
+      { t: '极度想今年内定下来，已经开始考虑大幅降低核心标准', s: 40, flag: 'over_compromise' }
+    ]
+  },
+  // 2. 学历认知
+  {
+    dim: 'edu', tag: '维度 02 · 学历与认知同频',
+    q: '你的教育背景与当前所处职业圈层更贴近？',
+    hint: '学历本质是同频沟通与圈层筛选的快捷标签',
+    opts: [
+      { t: '985 / 211 / 知名海外高校，或硕博及以上学历', s: 95, flag: 'top_edu' },
+      { t: '全日制本科，具备稳定的专业技能或体面职业路径', s: 82 },
+      { t: '大专或非全日制本科，但在工作/商业实战中能力突出', s: 68 },
+      { t: '学历偏弱且目前行业上升空间有限，容易在相亲桌上被拿来做文章', s: 46 }
+    ]
+  },
+  {
+    dim: 'edu', tag: '维度 02 · 学历与认知同频',
+    q: '和刚认识的相亲对象聊 1 小时，你通常给对方的感受是？',
+    hint: '聊天体感决定有没有第二次见面',
+    opts: [
+      { t: '逻辑清晰有见地，聊生活、工作、时事都能接住不冷场', s: 94 },
+      { t: '温和礼貌、善于倾听，相处起来很舒服没有压迫感', s: 84 },
+      { t: '熟人话多、生人慢热，初次见面容易变成“查户口式问答”', s: 62, flag: 'slow_warm' },
+      { t: '容易陷入争辩或不知道聊什么，常常吃完一顿饭就没下文', s: 44 }
+    ]
+  },
+  // 3. 收入底盘
+  {
+    dim: 'wealth', tag: '维度 03 · 收入与抗风险资产',
+    q: '在当前常住城市里，你的个人税后年收入水平大约处于？',
+    hint: '请结合当地消费水平做相对判断',
+    opts: [
+      { t: '远高于同龄均值，完全经济独立且每年有可观结余', s: 96, flag: 'strong_income' },
+      { t: '中上水平，工作稳定（体制内/大厂/稳健行业），自给自足很从容', s: 84, flag: 'stable_income' },
+      { t: '中等偏平稳，覆盖日常开销无压力，但大额支出仍需规划', s: 68 },
+      { t: '收入波动较大或接近月光，目前抗风险安全垫较薄', s: 44, flag: 'thin_wealth' }
+    ]
+  },
+  {
+    dim: 'wealth', tag: '维度 03 · 收入与抗风险资产',
+    q: '关于个人存款、房产或无负债状态，你的真实底盘是？',
+    hint: '抗风险底盘决定了你在婚姻里的话语权与退路',
+    opts: [
+      { t: '已有独立房产/可观净资产，几乎无消费负债', s: 96, flag: 'hard_asset' },
+      { t: '有扎实存款或与父母合力具备首付能力，财务清爽无暗雷', s: 82 },
+      { t: '有少量储蓄无外债，需要婚后双方共同奋斗置业', s: 66 },
+      { t: '几乎无存款，或背负较重贷款/家庭经济压力', s: 40, flag: 'debt_stress' }
+    ]
+  },
+  // 4. 原生家庭边界
+  {
+    dim: 'family', tag: '维度 04 · 原生家庭与边界感',
+    q: '你的原生家庭养老与经济负担情况更接近？',
+    hint: '无拖累的原生家庭在现代相亲池是极高隐性加分项',
+    opts: [
+      { t: '父母均有稳定退休金与医保，家庭氛围和睦且能适度托举', s: 96, flag: 'good_family' },
+      { t: '父母自给自足不添负担，大家各过各的清清爽爽', s: 84 },
+      { t: '父母无退休金或有一定经济压力，未来需要我承担部分养老', s: 60 },
+      { t: '原生家庭存在明显经济黑洞、债务或极度重男轻女/索取倾向', s: 36, flag: 'family_drag' }
+    ]
+  },
+  {
+    dim: 'family', tag: '维度 04 · 原生家庭与边界感',
+    q: '父母对你谈恋爱、选伴侣和日常生活的干涉程度是？',
+    hint: '婚后 80% 的鸡飞狗跳都源于边界不清',
+    opts: [
+      { t: '高度尊重我的个人选择，给建议但不强行替我做决定', s: 94 },
+      { t: '偶尔催婚唠叨几句，但只要我态度坚定他们就会退让', s: 78 },
+      { t: '经常拿亲戚家孩子对比、挑剔我选的人，容易让我陷入内耗', s: 56, flag: 'parent_interfere' },
+      { t: '控制欲极强，几乎连见面对象和婚后怎么住都要听他们安排', s: 36, flag: 'boundary_weak' }
+    ]
+  },
+  {
+    dim: 'family', tag: '维度 04 · 原生家庭与边界感',
+    q: '如果婚后你的父母和伴侣因生活习惯发生摩擦，你通常会？',
+    hint: '看你能不能守住小家庭的第一顺位',
+    opts: [
+      { t: '第一时间维护小家庭边界，对内各自沟通各自父母，绝不和稀泥', s: 95, flag: 'boundary_strong' },
+      { t: '先安抚伴侣情绪，再找合适时机心平气和跟父母立规矩', s: 84 },
+      { t: '夹在中间左右为难，往往让更懂事的一方先委屈忍一忍', s: 54, flag: 'boundary_weak' },
+      { t: '习惯觉得“长辈都是为了我们好”，要求伴侣多体谅顺从', s: 34, flag: 'boundary_weak' }
+    ]
+  },
+  // 5. 外形与气场
+  {
+    dim: 'look', tag: '维度 05 · 外形管理与第一眼气场',
+    q: '不靠美颜滤镜，你在日常外形、身材与穿搭质感上的真实状态是？',
+    hint: '相亲里“干净、得体、有精神气”比纯五官更抗打',
+    opts: [
+      { t: '注重皮肤/身材/穿搭管理，线下真人往往比照片更有质感', s: 95, flag: 'high_vibe' },
+      { t: '干净清爽、衣品得体，属于耐看舒服、长辈和同龄人都夸的类型', s: 82 },
+      { t: '平时比较随意，只有重要相亲场合才会临时收拾一下', s: 64 },
+      { t: '长期疏于打理或对身材外貌极度不自信，见面容易拘谨低头', s: 44, flag: 'low_look_conf' }
+    ]
+  },
+  {
+    dim: 'look', tag: '维度 05 · 外形管理与第一眼气场',
+    q: '你的微信头像、朋友圈和线下见面给人的“第一眼印象”？',
+    hint: '这决定了别人加你微信后愿不愿意主动约见',
+    opts: [
+      { t: '有生活气息和审美质感，不炫富也不丧，让人觉得元气好相处', s: 92 },
+      { t: '低调稳重，偶尔分享日常风景或美食，安全感强', s: 80 },
+      { t: '朋友圈几乎空白或全转发工作链接，对方很难找到聊天切入点', s: 58, flag: 'blank_profile' },
+      { t: '经常发深夜 emo、吐槽抱怨或过度精修照，容易造成预期落差', s: 42 }
+    ]
+  },
+  // 6. 情绪与亲密力
+  {
+    dim: 'eq', tag: '维度 06 · 情绪稳定与亲密沟通',
+    q: '亲密关系或约会中遇到让你不舒服的事，你的第一反应通常是？',
+    hint: '稳定不是没脾气，而是能把需求说清楚',
+    opts: [
+      { t: '冷静半小时理顺感受，直接温和地表达需求和底线', s: 96, flag: 'eq_anchor' },
+      { t: '当下会有点闷，但愿意沟通复盘，不翻旧账也不冷暴力', s: 82 },
+      { t: '表面说“没事”，心里默默扣分攒够失望后突然冷淡拉黑', s: 56, flag: 'silent_build' },
+      { t: '容易情绪上头说狠话，或者陷入激烈冷战等对方猜心思', s: 38, flag: 'eq_volatile' }
+    ]
+  },
+  {
+    dim: 'eq', tag: '维度 06 · 情绪稳定与亲密沟通',
+    q: '如果刚认识不久的相亲对象对你忽冷忽热、总画大饼却不约见，你会？',
+    hint: '反内耗与防被拿捏的关键分水岭',
+    opts: [
+      { t: '3 天内看清对方诚意不足，礼貌收尾立刻切换下一个，零内耗', s: 96, flag: 'anti_pua' },
+      { t: '主动确认一次态度，如果依然敷衍就果断降温止损', s: 84 },
+      { t: '忍不住反复翻聊天记录猜“是不是我说错了什么”，拖好几周', s: 52, flag: 'easy_pua' },
+      { t: '反而越得不到越上头，甚至想通过多付出讨好来换对方回应', s: 32, flag: 'easy_pua' }
+    ]
+  },
+  {
+    dim: 'eq', tag: '维度 06 · 情绪稳定与亲密沟通',
+    q: '你提供情绪价值和共情伴侣的能力大概在什么段位？',
+    hint: '高情商正向反馈是长期婚姻里的顶级筹码',
+    opts: [
+      { t: '擅长看见对方的付出并及时夸赞，也能接住对方低谷情绪', s: 94 },
+      { t: '真诚厚道、言出必行，虽然不嘴甜但行动上很让人踏实', s: 82 },
+      { t: '偏理性直来直去，有时对方想求安慰我却下意识在讲道理', s: 64 },
+      { t: '比较习惯被单方面照顾情绪，容易忽略对方的疲惫和感受', s: 42 }
+    ]
+  },
+  // 7. 生活与消费观
+  {
+    dim: 'lifestyle', tag: '维度 07 · 生活方式与消费观',
+    q: '你平时的花钱习惯和理财观念更贴近哪一种？',
+    hint: '消费观错位比收入差距更容易吵翻天',
+    opts: [
+      { t: '有记账/储蓄规划，该省省该花花，注重长期性价比与生活品质', s: 94 },
+      { t: '量入为出、理性克制，几乎没有冲动消费或超前透支', s: 84 },
+      { t: '偏及时行乐，喜欢用消费取悦自己，存款节奏比较随缘', s: 58 },
+      { t: '要么极度抠门影响生活体验，要么习惯分期透支买超出能力的东西', s: 38 }
+    ]
+  },
+  {
+    dim: 'lifestyle', tag: '维度 07 · 生活方式与消费观',
+    q: '关于独居自理能力与婚后家务分工，你的真实状态是？',
+    hint: '独立生活能力强的人，选伴侣才不会被迫委屈',
+    opts: [
+      { t: '能把自己的小日子过得井井有条，认可双方按精力协作或花钱买服务', s: 94 },
+      { t: '基本做饭收拾没问题，愿意互相分担，讨厌单方面当保姆/大爷', s: 84 },
+      { t: '平时靠外卖和爸妈照顾居多，家务能力偏弱但愿意学', s: 60 },
+      { t: '默认家务/育儿主要应该由另一半承担，自己不太愿意动手', s: 36 }
+    ]
+  },
+  {
+    dim: 'lifestyle', tag: '维度 07 · 生活方式与消费观',
+    q: '下班和周末你最常见的精力分配方式是？',
+    hint: '生活质感决定你吸引来什么能量场的人',
+    opts: [
+      { t: '有稳定的热爱（运动/阅读/旅行/副业等），生活充实有光彩', s: 94 },
+      { t: '规律作息，偶尔和三五好友聚餐探店，松弛有度', s: 82 },
+      { t: '大部分时间宅家刷手机补觉，两点一线生活圈比较单调', s: 58, flag: 'small_circle' },
+      { t: '长期熬夜焦虑或沉迷消耗型娱乐，精力状态偏低迷', s: 40 }
+    ]
+  },
+  // 8. 社交与行动力
+  {
+    dim: 'action', tag: '维度 08 · 社交圈层与脱单行动力',
+    q: '过去半年里，你接触到“背景靠谱的新异性”的主要渠道有多宽？',
+    hint: '很多人单身不是条件差，而是池子太小太烂',
+    opts: [
+      { t: '多元优质（靠谱同事朋友转介 + 优质兴趣社群/校友圈），选择权充足', s: 94 },
+      { t: '主要靠亲友同学介绍，偶尔参加线下活动，质量参差但持续有新人', s: 78 },
+      { t: '几乎只靠父母亲戚硬塞，或者只刷同城软件，常遇到低匹配对象', s: 54, flag: 'pool_mismatch' },
+      { t: '工作圈全是同性/已婚，过去半年几乎没认识过 3 个以上新异性', s: 38, flag: 'small_circle' }
+    ]
+  },
+  {
+    dim: 'action', tag: '维度 08 · 社交圈层与脱单行动力',
+    q: '遇到一个第一印象还不错的对象时，你的推进节奏通常是？',
+    hint: '太被动容易错过优质慢热者，太急躁容易吓跑人',
+    opts: [
+      { t: '大方释放善意信号，2 周内自然约线下见面检验真实契合度', s: 94 },
+      { t: '礼貌回应不端着，对方主动一步我也会大方回应一步', s: 82 },
+      { t: '过度矜持被动，即使有好感也硬等对方猜心思、总不给正反馈', s: 54, flag: 'too_passive' },
+      { t: '光线上网聊一两个月不见面，或者见一面就急着确认关系/谈彩礼房车', s: 42 }
+    ]
+  },
+  {
+    dim: 'action', tag: '维度 08 · 社交圈层与脱单行动力',
+    q: '发现对方某项核心价值观明显不合（如不尊重人/抠门算计）时，你会？',
+    hint: '止损速度决定你会不会把时间耗在错的人身上',
+    opts: [
+      { t: '当机立断体面退场，绝不抱着“婚后我能改变他/她”的幻想', s: 95 },
+      { t: '再观察一次确认不是误会，确认后迅速抽身不拖泥带水', s: 84 },
+      { t: '总觉得介绍人面子不好驳、再给几次机会吧，结果耗掉大半年', s: 52, flag: 'slow_cut' },
+      { t: '已经投入了时间成本舍不得放弃，越忍越委屈', s: 34, flag: 'over_compromise' }
+    ]
+  },
+  // 9. 预期校准度
+  {
+    dim: 'calib', tag: '维度 09 · 择偶预期校准度',
+    q: '你心里对未来另一半的“绝对硬指标（缺一不可）”有几项？',
+    hint: '硬指标越多，池子呈指数级缩小；聚焦前 3 项命中率翻倍',
+    opts: [
+      { t: '极其清醒：只锁死 2–3 项核心底线（如人品/情绪/三观），其余看综合', s: 96, flag: 'clear_calib' },
+      { t: '4–5 项（含学历/收入/身高/地域等），但允许用其他长板做等价互补', s: 82 },
+      { t: '6 项以上几乎全要达标，少一项就觉得“差点意思”', s: 52, flag: 'high_standard' },
+      { t: '其实我自己也没想清楚核心要什么，全凭当下有没有“心动感觉”', s: 46, flag: 'vague_standard' }
+    ]
+  },
+  {
+    dim: 'calib', tag: '维度 09 · 择偶预期校准度',
+    q: '相亲里你如何权衡“第一眼心动”和“长期过日子适配度”？',
+    hint: '看清自己容易掉进“无趣妥协”还是“情绪过山车”',
+    opts: [
+      { t: '不排斥眼缘是底线（70 分顺眼），但更看重相处舒服、三观与责任感', s: 95 },
+      { t: '更看重现实条件与长期稳定，感情可以在尊重的基础上慢慢培养', s: 82 },
+      { t: '极度看重一见钟情和强烈拉扯感，温和踏实的人常被我发“好人卡”', s: 52, flag: 'drama_bias' },
+      { t: '完全忽视内心感受，只要外在条件达标就逼自己硬相处', s: 46, flag: 'over_compromise' }
+    ]
+  },
+  {
+    dim: 'calib', tag: '维度 09 · 择偶预期校准度',
+    q: '老实说，你觉得自己在相亲市场里更常出现哪种心态偏差？',
+    hint: '最怕的不是条件普通，而是看不清自己的真实牌面',
+    opts: [
+      { t: '客观看待自己长短板，不卑不亢，既不盲目自大也不妄自菲薄', s: 95 },
+      { t: '其实有点低估自己，常把别人眼里的加分项当成理所当然', s: 76, flag: 'self_undervalue' },
+      { t: '偶尔会拿偶像剧或身边少数特例做参照，对现实池子心理落差较大', s: 54, flag: 'high_standard' },
+      { t: '一被相亲对象冷落就陷入深度自我否定，怀疑自己哪里不够好', s: 42, flag: 'self_undervalue' }
+    ]
+  },
+  {
+    dim: 'calib', tag: '维度 09 · 择偶预期校准度',
+    q: '春节回家如果亲戚/介绍人说“年纪不小了别挑了，差不多得了”，你内心真实想法是？',
+    hint: '最后一题，测试你的主体性与抗干扰内核',
+    opts: [
+      { t: '微笑敷衍过去，内心稳如泰山：日子是我自己过，绝不拿婚姻当任务', s: 96, flag: 'anti_pua' },
+      { t: '虽然有点烦，但清楚对方只是认知不同，听完左耳进右耳出', s: 84 },
+      { t: '嘴上顶两句，晚上躺床上却开始忍不住焦虑怀疑自己是不是真太挑了', s: 54, flag: 'easy_pua' },
+      { t: '瞬间被说动，开始觉得要不真找个条件一般的早点完成任务算了', s: 34, flag: 'over_compromise' }
+    ]
+  }
+];
+
+const DIM_STRENGTH_COPY = {
+  age:       { title: '黄金节奏与选择从容度', desc: '你的年龄窗口或婚恋节奏非常自洽，不被外界倒计时绑架的人，在相亲谈判桌上天然握有主动权。' },
+  edu:       { title: '学历认知与高同频沟通力', desc: '你的教育背景和思维表达能力能直接过滤掉低质量无效社交，在优质相亲池里非常吃香。' },
+  wealth:    { title: '独立抗风险的经济底盘', desc: '经济独立与清晰财务状态是你最硬的护城河——你有底气只为“锦上添花”的感情买单，无需委曲求全。' },
+  family:    { title: '清爽原生家庭与高边界感', desc: '在当下婚恋市场，无经济拖累、父母懂边界、你能守住小家庭顺位，属于极其稀缺的顶级隐性溢价！' },
+  look:      { title: '线下真实质感与第一眼气场', desc: '干净得体的审美管理与舒适气场，能让你在线下见面 10 分钟内就迅速拉开与同龄人的差距。' },
+  eq:        { title: '情绪稳定与反内耗内核', desc: '不冷暴力、能清晰表达边界且识破画饼快，这种高情绪托底能力是真正懂过日子的优质伴侣最抢手的特质。' },
+  lifestyle: { title: '理性消费观与高生活自理力', desc: '能把单身日子过得充实清爽、花钱有度，意味着婚后摩擦成本极低，自带“长期主义好队友”光环。' },
+  action:    { title: '精准社交筛选与果断止损力', desc: '既有认识优质新人的行动力，又能在发现三观不合时迅速抽身，绝不把青春浪费在烂桃花身上。' },
+  calib:     { title: '清醒的择偶预期与主体性', desc: '你很清楚自己最核心的 2–3 条底线是什么，既不盲目向上仰望也不轻易被介绍人话术压价。' }
+};
+
+const DIM_WARNING_COPY = {
+  age:       { title: '警惕被“时间焦虑”反向压价', desc: '介绍人最擅长拿年龄制造稀缺恐慌。记住：30+ 的价值看的是综合底盘而非单一数字，谁一上来就用年龄打压你，直接拉黑！' },
+  edu:       { title: '初次破冰偏慢热，易被误判高冷', desc: '你其实很真诚，但初次见面容易陷入“查户口问答”。提前准备 3 个轻松生活话题（旅行/美食/近期好剧），转化率会翻倍。' },
+  wealth:    { title: '财务安全垫待增厚，切忌在关系里盲目付出', desc: '现阶段先把个人现金流和技能壁垒筑牢；相亲中优先找“共同成长型”队友，切勿为了证明诚意而超前消费或借贷讨好。' },
+  family:    { title: '原生家庭边界薄弱，极易成婚后导火索', desc: '面对父母过度干涉择偶或替你定标准，必须温和但坚定地收回决定权——相亲时也要把“对方能否守住小家庭边界”列为第一红线。' },
+  look:      { title: '隐性实力强，但“第一眼门面”吃了大亏', desc: '朋友圈空白或见面穿搭过于随意，常让优质对象还没来得及了解你内在就划走了。花半天整理 6 张生活质感照 + 一套显气色战袍，立竿见影！' },
+  eq:        { title: '容易过度内耗或对“忽冷忽热”上头', desc: '千万别拿“对方不回消息”来惩罚自己！真正靠谱的成年人喜欢你是直球且稳稳接住的，凡是让你反复猜心思的，一律按“不够喜欢”处理。' },
+  lifestyle: { title: '生活半径偏窄，能量场不够向外打开', desc: '长期两点一线容易让你把全部情感期待压在一个相亲对象身上。给自己加 1 个固定线下兴趣圈，状态松弛下来桃花反而主动贴近。' },
+  action:    { title: '选错了相亲池子，或推进/止损太犹豫', desc: '你不是条件不够好，而是总在低匹配池子里反复消耗！别只等亲戚硬塞，多发动同频朋友/校友转介，并把“2 周内见一面、不合适即止损”当成铁律。' },
+  calib:     { title: '硬指标过多或隐性低估自己', desc: '列出心目中所有条件后，强制只保留最核心的 3 项硬底线，其余允许长短板互补；同时请正视自己的高分项，别把优秀当成理所当然。' }
+};
+
+let state = {
+  gender: 'female',
+  nickname: '',
+  idx: 0,
+  answers: new Array(QUESTIONS.length).fill(null),
+  result: null
+};
+
+function selectGender(g, btn) {
+  state.gender = g;
+  document.querySelectorAll('.gender-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+}
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function startQuiz() {
+  state.nickname = (document.getElementById('nicknameInput').value || '').trim();
+  state.idx = 0;
+  state.answers = new Array(QUESTIONS.length).fill(null);
+  showScreen('screen-quiz');
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const item = QUESTIONS[state.idx];
+  const letters = ['A', 'B', 'C', 'D'];
+  document.getElementById('qCounter').textContent = (state.idx + 1) + ' / ' + QUESTIONS.length;
+  document.getElementById('progressFill').style.width = (((state.idx + 1) / QUESTIONS.length) * 100) + '%';
+  document.getElementById('qDimTag').textContent = item.tag;
+  document.getElementById('qTitle').textContent = item.q;
+  document.getElementById('qHint').textContent = item.hint;
+  document.getElementById('btnPrev').disabled = (state.idx === 0);
+
+  const list = document.getElementById('optList');
+  list.innerHTML = '';
+  const pickedIdx = state.answers[state.idx];
+
+  item.opts.forEach((opt, oIdx) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'opt-btn' + (pickedIdx === oIdx ? ' picked' : '');
+    btn.innerHTML = '<span class="opt-letter">' + letters[oIdx] + '</span><span class="opt-text">' + opt.t + '</span>';
+    btn.onclick = () => pickOption(oIdx, btn);
+    list.appendChild(btn);
+  });
+}
+
+function pickOption(oIdx, btn) {
+  state.answers[state.idx] = oIdx;
+  document.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('picked'));
+  btn.classList.add('picked');
+
+  setTimeout(() => {
+    if (state.idx < QUESTIONS.length - 1) {
+      state.idx++;
+      renderQuestion();
+    } else {
+      finishQuiz();
+    }
+  }, 190);
+}
+
+function prevQuestion() {
+  if (state.idx > 0) {
+    state.idx--;
+    renderQuestion();
+  }
+}
+
+function finishQuiz() {
+  showScreen('screen-loading');
+  setTimeout(() => {
+    state.result = computeResult();
+    renderResult(state.result);
+    showScreen('screen-result');
+  }, 850);
+}
+
+function computeResult() {
+  const buckets = {};
+  DIMS.forEach(d => buckets[d.key] = []);
+  const flags = new Set();
+
+  QUESTIONS.forEach((q, i) => {
+    const opt = q.opts[state.answers[i] ?? 1];
+    buckets[q.dim].push(opt.s);
+    if (opt.flag) flags.add(opt.flag);
+  });
+
+  const dimScores = {};
+  let weightedSum = 0;
+  DIMS.forEach(d => {
+    const arr = buckets[d.key];
+    const avg = Math.round(arr.reduce((a, b) => a + b, 0) / arr.length);
+    dimScores[d.key] = avg;
+    weightedSum += avg * d.weight;
+  });
+
+  const totalScore = Math.round(weightedSum);
+  const percentile = Math.min(98, Math.max(22, Math.round((totalScore - 36) * 1.48)));
+
+  const sortedDims = DIMS.map(d => ({ ...d, score: dimScores[d.key] })).sort((a, b) => b.score - a.score);
+  const top3 = sortedDims.slice(0, 3);
+  const bottom2 = sortedDims.slice(-2).reverse();
+
+  // Determine Archetype
+  let tier = 'A 级定位';
+  let archetype = '长期主义黑马型';
+  let verdict = '';
+
+  if (totalScore >= 86) {
+    tier = 'S 级稀缺定位';
+    archetype = '清醒稀缺 · 高隐性溢价型';
+    verdict = '你的客观底盘、边界感与情绪稳定度均处于同龄相亲池顶配区间。你最大的策略不是“向下迁就求快”，而是把相亲池升级到同频高质量圈层，精准锁定同样清醒独立的队友。';
+  } else if (totalScore >= 78 && (flags.has('pool_mismatch') || flags.has('small_circle') || dimScores.action < 72)) {
+    tier = 'A+ 级高潜定位';
+    archetype = '好牌错配 · 换个池子直接起飞';
+    verdict = '你的内核条件和过日子实力很硬，但之所以之前总遇不到对的人，本质是相亲渠道太窄或总被塞进低匹配池子。只要升级认识渠道 + 主动过滤，你的胜率会瞬间翻倍。';
+  } else if (totalScore >= 78 && (flags.has('self_undervalue') || flags.has('easy_pua'))) {
+    tier = 'A+ 级高潜定位';
+    archetype = '隐性溢价 · 严重低估自己型';
+    verdict = '你在别人眼里其实非常抢手，但你习惯拿放大镜看自己短板、把核心优势当成理所当然。春节相亲请务必挺直腰杆，谁拿年龄或单一条件压你价，立刻礼貌退场！';
+  } else if (totalScore >= 76) {
+    tier = 'A+ 级稳健定位';
+    archetype = '长期主义 · 越处越香黑马型';
+    verdict = '你可能不是相亲桌上最会吹牛画饼的那一类，但论过日子的踏实度、财务清爽度与情绪承托力，你属于婚后极高保值的优质合伙人。适合线下真实相处，拒绝纯网聊内耗。';
+  } else if (flags.has('high_standard') && totalScore >= 65) {
+    tier = 'A- 级进阶定位';
+    archetype = '高预期筛选 · 宁缺毋滥挑剔型';
+    verdict = '你有不错的个人底气，但心里给另一半设的“必选框”略多，容易把很多综合 85 分的潜力股在一开始就一票否决。把硬指标缩到最核心的 3 条，视野会豁然开朗。';
+  } else if (flags.has('over_compromise') || flags.has('easy_pua') || flags.has('boundary_weak')) {
+    tier = 'B+ 级防坑定位';
+    archetype = '温柔易内耗 · 急需加固边界型';
+    verdict = '你善良体贴、愿意为关系付出，但在相亲市场里最容易被催婚节奏或会画饼的“低诚意对象”拿捏。今年春节的第一功课不是急着定下来，而是守住底线、先悦己再择偶。';
+  } else if (totalScore >= 66) {
+    tier = 'A- 级潜力定位';
+    archetype = '慢热务实 · 稳步升值潜力型';
+    verdict = '你的基本盘很稳，只是在第一眼气场、社交破冰或渠道拓宽上还有明显提分空间。把外在门面和破冰节奏微调一下，你在 2027 年的相亲反馈会出现肉眼可见的跃升。';
+  } else {
+    tier = 'B 级蓄力定位';
+    archetype = '破局重构 · 先筑底盘再出击型';
+    verdict = '你目前正处在个人状态与财务/情绪底盘的蓄力期，此时硬被推着去盲目相亲反而最容易消耗自信。趁 2027 年先把收入、外形质感与边界感拉升两档，年底你会彻底换一张牌桌。';
+  }
+
+  // Ideal vs Redline tailored
+  const isF = state.gender === 'female';
+  const ideal = [
+    '情绪稳定、有事直说不冷暴力，遇到分歧愿意站在同一边解决问题的实干派',
+    dimScores.family >= 75
+      ? '原生家庭边界同样清爽、父母不瞎掺和小家庭决策的同频伴侣'
+      : '具备强边界感与护短能力、能稳稳挡住长辈过度干涉的成熟队友',
+    dimScores.wealth >= 78
+      ? (isF ? '自信不自卑、欣赏你独立能力且经济透明有担当的平等伙伴' : '三观正、懂得互相托举且消费理性的长期主义队友')
+      : '务实上进、消费观契合，愿意一起稳步积累抗风险底盘的潜力搭档'
+  ];
+
+  const redline = [
+    '刚认识就爱挑刺压价、拿你年龄/单一条件进行隐性打压的“PUA 型”对象',
+    '嘴上画大饼却总在关键节点逃避付出、忽冷忽热让你反复内耗的“低诚意选手”',
+    dimScores.family < 70 || flags.has('boundary_weak')
+      ? '事事听父母安排、缺乏独立决断力的“无边界妈宝/爸宝型”'
+      : '财务不透明、负债成谜或拒绝沟通家庭大额支出的“风险黑洞型”'
+  ];
+
+  const tips = [
+    {
+      title: '行动 01 · 先立“3 条不可妥协底线”再去见人',
+      body: '春节前在备忘录写死你最看重的 3 条（例如：人品透明、情绪稳、家庭边界清），见面只考这 3 条，其余小毛病放宽心，效率提升 3 倍。'
+    },
+    {
+      title: '行动 02 · 严格执行“2 周线下检验法”',
+      body: '加上微信聊 3–5 天只要不反感，尽量 2 周内约一次 1 小时白天咖啡/简餐；不浪费时间打字网聊，线下真实谈吐和礼貌细节最骗不了人。'
+    },
+    {
+      title: '行动 03 · ' + (dimScores.look < 75 ? '立刻升级朋友圈门面与第一眼战袍' : '把介绍渠道从“远房亲戚”升级到“同频朋友”'),
+      body: dimScores.look < 75
+        ? '发 3–5 条干净有生活气息的日常动态（美食/风景/运动/半身质感照），见面穿一件剪裁利落显气色的衣服，第一印象直接 +15 分。'
+        : '认真拜托 3 个三观跟你最像的朋友/前同事帮忙留意靠谱单身，同频朋友筛选过的人，匹配率比盲目亲戚介绍高出 5 倍！'
+    }
+  ];
+
+  return {
+    nickname: state.nickname || (isF ? '清醒女生' : '务实男生'),
+    genderLabel: isF ? '女生视角' : '男生视角',
+    totalScore,
+    percentile,
+    tier,
+    archetype,
+    verdict,
+    dimScores,
+    top3,
+    bottom2,
+    ideal,
+    redline,
+    tips
+  };
+}
+
+function renderResult(r) {
+  document.getElementById('resTierBadge').textContent = r.tier;
+  document.getElementById('resArchetype').textContent = r.archetype;
+  document.getElementById('resSubline').textContent = r.nickname + ' · ' + r.genderLabel + ' · 2027 春节相亲定位报告';
+  document.getElementById('resTotalScore').textContent = r.totalScore;
+  document.getElementById('resPercentile').innerHTML = '综合底盘参考超越约 <strong>' + r.percentile + '%</strong> 同龄相亲池参与者<br><span style="opacity:0.75;font-size:12px;">最强优势：' + r.top3[0].name + '（' + r.top3[0].score + '分）</span>';
+  document.getElementById('resVerdict').textContent = r.verdict;
+
+  // Radar SVG
+  document.getElementById('radarWrap').innerHTML = buildRadarSVG(r.dimScores);
+
+  // Bars
+  const topKeys = new Set(r.top3.map(x => x.key));
+  const lowKeys = new Set(r.bottom2.map(x => x.key));
+  const barsEl = document.getElementById('barsList');
+  barsEl.innerHTML = '';
+  DIMS.forEach(d => {
+    const val = r.dimScores[d.key];
+    const cls = topKeys.has(d.key) ? ' top' : (lowKeys.has(d.key) ? ' low' : '');
+    const row = document.createElement('div');
+    row.className = 'bar-item';
+    row.innerHTML =
+      '<div class="bar-name">' + d.name + '</div>' +
+      '<div class="bar-track"><div class="bar-fill' + cls + '" style="width:' + val + '%"></div></div>' +
+      '<div class="bar-val">' + val + '</div>';
+    barsEl.appendChild(row);
+  });
+
+  // Top 3 strengths
+  const sEl = document.getElementById('strengthList');
+  sEl.innerHTML = '';
+  r.top3.forEach((d, i) => {
+    const c = DIM_STRENGTH_COPY[d.key];
+    const div = document.createElement('div');
+    div.className = 'insight-item strength';
+    div.innerHTML = '<div class="insight-head">0' + (i + 1) + ' · ' + c.title + '（' + d.score + '分）</div><div class="insight-body">' + c.desc + '</div>';
+    sEl.appendChild(div);
+  });
+
+  // Bottom 2 warnings
+  const wEl = document.getElementById('warningList');
+  wEl.innerHTML = '';
+  r.bottom2.forEach((d, i) => {
+    const c = DIM_WARNING_COPY[d.key];
+    const div = document.createElement('div');
+    div.className = 'insight-item warning';
+    div.innerHTML = '<div class="insight-head">短板 ' + (i + 1) + ' · ' + c.title + '（' + d.score + '分）</div><div class="insight-body">' + c.desc + '</div>';
+    wEl.appendChild(div);
+  });
+
+  // Ideal / Redline
+  document.getElementById('idealList').innerHTML = r.ideal.map(x => '<li>' + x + '</li>').join('');
+  document.getElementById('redlineList').innerHTML = r.redline.map(x => '<li>' + x + '</li>').join('');
+
+  // Tips
+  const tEl = document.getElementById('tipsList');
+  tEl.innerHTML = '';
+  r.tips.forEach(t => {
+    const div = document.createElement('div');
+    div.className = 'insight-item tip';
+    div.innerHTML = '<div class="insight-head">' + t.title + '</div><div class="insight-body">' + t.body + '</div>';
+    tEl.appendChild(div);
+  });
+}
+
+function buildRadarSVG(dimScores) {
+  const size = 300;
+  const cx = size / 2;
+  const cy = size / 2;
+  const maxR = 100;
+  const n = DIMS.length;
+
+  let gridSvg = '';
+  [0.25, 0.5, 0.75, 1].forEach(ratio => {
+    const pts = [];
+    for (let i = 0; i < n; i++) {
+      const ang = (Math.PI * 2 * i) / n - Math.PI / 2;
+      pts.push((cx + Math.cos(ang) * maxR * ratio).toFixed(1) + ',' + (cy + Math.sin(ang) * maxR * ratio).toFixed(1));
+    }
+    gridSvg += '<polygon points="' + pts.join(' ') + '" fill="none" stroke="#E5D9CC" stroke-width="1"/>';
+  });
+
+  let axisSvg = '';
+  let labelSvg = '';
+  const dataPts = [];
+  let dotsSvg = '';
+
+  DIMS.forEach((d, i) => {
+    const ang = (Math.PI * 2 * i) / n - Math.PI / 2;
+    const xEnd = cx + Math.cos(ang) * maxR;
+    const yEnd = cy + Math.sin(ang) * maxR;
+    axisSvg += '<line x1="' + cx + '" y1="' + cy + '" x2="' + xEnd.toFixed(1) + '" y2="' + yEnd.toFixed(1) + '" stroke="#EFE5DA" stroke-width="1"/>';
+
+    const r = (dimScores[d.key] / 100) * maxR;
+    const dx = cx + Math.cos(ang) * r;
+    const dy = cy + Math.sin(ang) * r;
+    dataPts.push(dx.toFixed(1) + ',' + dy.toFixed(1));
+    dotsSvg += '<circle cx="' + dx.toFixed(1) + '" cy="' + dy.toFixed(1) + '" r="3.6" fill="#B54D52" stroke="#fff" stroke-width="1.4"/>';
+
+    const lx = cx + Math.cos(ang) * (maxR + 24);
+    const ly = cy + Math.sin(ang) * (maxR + 20) + 4;
+    labelSvg += '<text x="' + lx.toFixed(1) + '" y="' + ly.toFixed(1) + '" text-anchor="middle" font-size="11" font-weight="600" fill="#5D534E">' + d.short + '</text>';
+  });
+
+  return '<svg width="300" height="292" viewBox="0 0 300 300">' +
+    gridSvg + axisSvg +
+    '<polygon points="' + dataPts.join(' ') + '" fill="rgba(181,77,82,0.22)" stroke="#B54D52" stroke-width="2.2"/>' +
+    dotsSvg + labelSvg +
+    '</svg>';
+}
+
+function restartQuiz() {
+  showScreen('screen-start');
+}
+
+// High-res 1080x1440 (3:4) Result Poster Canvas Generator
+let lastPosterUrl = '';
+
+function drawRoundedRect(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+function wrapText(ctx, text, x, y, maxWidth, lineHeight, maxLines) {
+  const chars = text.split('');
+  let line = '';
+  let lineCount = 0;
+  for (let i = 0; i < chars.length; i++) {
+    const testLine = line + chars[i];
+    if (ctx.measureText(testLine).width > maxWidth && i > 0) {
+      lineCount++;
+      if (maxLines && lineCount >= maxLines) {
+        ctx.fillText(line.slice(0, -1) + '…', x, y);
+        return y + lineHeight;
+      }
+      ctx.fillText(line, x, y);
+      line = chars[i];
+      y += lineHeight;
+    } else {
+      line = testLine;
+    }
+  }
+  ctx.fillText(line, x, y);
+  return y + lineHeight;
+}
+
+function buildPosterDataUrl(r) {
+  const W = 1080, H = 1440;
+  const c = document.createElement('canvas');
+  c.width = W; c.height = H;
+  const ctx = c.getContext('2d');
+
+  // Background gradient
+  const bg = ctx.createLinearGradient(0, 0, W, H);
+  bg.addColorStop(0, '#FBF7F2');
+  bg.addColorStop(0.55, '#F6EDE5');
+  bg.addColorStop(1, '#F1E2DD');
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, W, H);
+
+  // Subtle decorative border
+  ctx.strokeStyle = 'rgba(181, 77, 82, 0.22)';
+  ctx.lineWidth = 3;
+  drawRoundedRect(ctx, 36, 36, W - 72, H - 72, 36);
+  ctx.stroke();
+
+  // Top Header Card
+  const heroGrad = ctx.createLinearGradient(64, 68, W - 64, 410);
+  heroGrad.addColorStop(0, '#2B2220');
+  heroGrad.addColorStop(1, '#583135');
+  ctx.fillStyle = heroGrad;
+  drawRoundedRect(ctx, 64, 68, W - 128, 345, 32);
+  ctx.fill();
+
+  // Eyebrow pill
+  ctx.fillStyle = 'rgba(243, 212, 166, 0.16)';
+  drawRoundedRect(ctx, 102, 104, 340, 44, 22);
+  ctx.fill();
+  ctx.fillStyle = '#F5D5A6';
+  ctx.font = 'bold 23px "PingFang SC", "Microsoft YaHei", sans-serif';
+  ctx.fillText('2027 春节相亲市场定位报告', 124, 134);
+
+  // Tier pill on right
+  ctx.fillStyle = '#B54D52';
+  drawRoundedRect(ctx, W - 310, 104, 206, 44, 22);
+  ctx.fill();
+  ctx.fillStyle = '#FFFFFF';
+  ctx.textAlign = 'center';
+  ctx.fillText(r.tier, W - 207, 134);
+  ctx.textAlign = 'left';
+
+  // Archetype headline
+  ctx.fillStyle = '#FFFFFF';
+  ctx.font = 'bold 52px "Songti SC", "Microsoft YaHei", serif';
+  ctx.fillText(r.archetype, 102, 220);
+
+  // Nickname & score
+  ctx.fillStyle = 'rgba(255,249,244,0.8)';
+  ctx.font = '26px "PingFang SC", "Microsoft YaHei", sans-serif';
+  ctx.fillText(r.nickname + '（' + r.genderLabel + '）', 102, 270);
+
+  ctx.fillStyle = '#F7D7A8';
+  ctx.font = 'bold 74px "PingFang SC", "Microsoft YaHei", sans-serif';
+  ctx.fillText(String(r.totalScore), 102, 368);
+  ctx.font = '28px "PingFang SC", "Microsoft YaHei", sans-serif';
+  ctx.fillStyle = 'rgba(255,249,244,0.82)';
+  ctx.fillText('/ 100分   ·   参考超越约 ' + r.percentile + '% 同龄相亲池', 208, 360);
+
+  // Radar Card
+  ctx.fillStyle = '#FFFFFF';
+  drawRoundedRect(ctx, 64, 438, W - 128, 430, 30);
+  ctx.fill();
+  ctx.strokeStyle = '#E8DFD5';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  ctx.fillStyle = '#231E1C';
+  ctx.font = 'bold 30px "PingFang SC", "Microsoft YaHei", sans-serif';
+  ctx.fillText('9 维核心竞争力雷达图', 102, 492);
+
+  // Draw radar on left of card
+  const cx = 310, cy = 678, maxR = 148, n = DIMS.length;
+  [0.25, 0.5, 0.75, 1].forEach(ratio => {
+    ctx.beginPath();
+    for (let i = 0; i < n; i++) {
+      const ang = (Math.PI * 2 * i) / n - Math.PI / 2;
+      const px = cx + Math.cos(ang) * maxR * ratio;
+      const py = cy + Math.sin(ang) * maxR * ratio;
+      if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.closePath();
+    ctx.strokeStyle = '#E8DCCE';
+    ctx.lineWidth = 1.6;
+    ctx.stroke();
+  });
+
+  // Data polygon
+  ctx.beginPath();
+  DIMS.forEach((d, i) => {
+    const ang = (Math.PI * 2 * i) / n - Math.PI / 2;
+    const rad = (r.dimScores[d.key] / 100) * maxR;
+    const px = cx + Math.cos(ang) * rad;
+    const py = cy + Math.sin(ang) * rad;
+    if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+  });
+  ctx.closePath();
+  ctx.fillStyle = 'rgba(181, 77, 82, 0.24)';
+  ctx.fill();
+  ctx.strokeStyle = '#B54D52';
+  ctx.lineWidth = 4;
+  ctx.stroke();
+
+  // Radar labels
+  ctx.fillStyle = '#5D534E';
+  ctx.font = 'bold 21px "PingFang SC", "Microsoft YaHei", sans-serif';
+  ctx.textAlign = 'center';
+  DIMS.forEach((d, i) => {
+    const ang = (Math.PI * 2 * i) / n - Math.PI / 2;
+    const lx = cx + Math.cos(ang) * (maxR + 36);
+    const ly = cy + Math.sin(ang) * (maxR + 30) + 7;
+    ctx.fillText(d.short, lx, ly);
+  });
+  ctx.textAlign = 'left';
+
+  // Top 3 & Bottom 1 summary on right side of radar card
+  const rx = 550;
+  ctx.fillStyle = '#2E6453';
+  ctx.font = 'bold 26px "PingFang SC", "Microsoft YaHei", sans-serif';
+  ctx.fillText('💎 最强 3 大加分项', rx, 550);
+
+  r.top3.forEach((d, idx) => {
+    const yy = 598 + idx * 54;
+    ctx.fillStyle = '#EBF4F0';
+    drawRoundedRect(ctx, rx, yy - 32, 420, 44, 14);
+    ctx.fill();
+    ctx.fillStyle = '#231E1C';
+    ctx.font = 'bold 24px "PingFang SC", "Microsoft YaHei", sans-serif';
+    ctx.fillText((idx + 1) + '. ' + d.name, rx + 18, yy - 2);
+    ctx.fillStyle = '#2E6453';
+    ctx.textAlign = 'right';
+    ctx.fillText(d.score + ' 分', rx + 402, yy - 2);
+    ctx.textAlign = 'left';
+  });
+
+  ctx.fillStyle = '#B54D52';
+  ctx.font = 'bold 26px "PingFang SC", "Microsoft YaHei", sans-serif';
+  ctx.fillText('🛡️ 最易被拿捏短板', rx, 774);
+  ctx.fillStyle = '#F9EAEA';
+  drawRoundedRect(ctx, rx, 790, 420, 50, 14);
+  ctx.fill();
+  ctx.fillStyle = '#8F373C';
+  ctx.font = 'bold 24px "PingFang SC", "Microsoft YaHei", sans-serif';
+  ctx.fillText(r.bottom2[0].name + ' · ' + r.bottom2[1].name, rx + 18, 824);
+
+  // Verdict & Match Card
+  ctx.fillStyle = '#FFFFFF';
+  drawRoundedRect(ctx, 64, 892, W - 128, 412, 30);
+  ctx.fill();
+  ctx.strokeStyle = '#E8DFD5';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  ctx.fillStyle = '#B98A4E';
+  ctx.font = 'bold 26px "PingFang SC", "Microsoft YaHei", sans-serif';
+  ctx.fillText('📌 一句话清醒定位', 102, 944);
+
+  ctx.fillStyle = '#231E1C';
+  ctx.font = '25px "PingFang SC", "Microsoft YaHei", sans-serif';
+  wrapText(ctx, r.verdict, 102, 988, W - 204, 38, 3);
+
+  // Ideal + Redline strips
+  ctx.fillStyle = '#F1F7F4';
+  drawRoundedRect(ctx, 102, 1114, W - 204, 78, 18);
+  ctx.fill();
+  ctx.fillStyle = '#2E6453';
+  ctx.font = 'bold 23px "PingFang SC", "Microsoft YaHei", sans-serif';
+  wrapText(ctx, '✅ 理想适配：' + r.ideal[0], 122, 1148, W - 244, 32, 2);
+
+  ctx.fillStyle = '#FDF1F1';
+  drawRoundedRect(ctx, 102, 1206, W - 204, 78, 18);
+  ctx.fill();
+  ctx.fillStyle = '#8F373C';
+  ctx.font = 'bold 23px "PingFang SC", "Microsoft YaHei", sans-serif';
+  wrapText(ctx, '🚫 绝对避雷：' + r.redline[0], 122, 1240, W - 244, 32, 2);
+
+  // Footer
+  ctx.fillStyle = '#8E837D';
+  ctx.font = '22px "PingFang SC", "Microsoft YaHei", sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('2027 春节相亲市场定位 · 9 维深度自测  |  仅供自我认知与趣味参考', W / 2, 1362);
+
+  return c.toDataURL('image/png');
+}
+
+function openPosterModal() {
+  if (!state.result) return;
+  lastPosterUrl = buildPosterDataUrl(state.result);
+  document.getElementById('posterImg').src = lastPosterUrl;
+  document.getElementById('posterModal').classList.add('open');
+}
+
+function closePosterModal() {
+  document.getElementById('posterModal').classList.remove('open');
+}
+
+function downloadPoster() {
+  if (!lastPosterUrl) return;
+  const a = document.createElement('a');
+  a.href = lastPosterUrl;
+  a.download = '2027相亲定位报告_' + (state.result ? state.result.nickname : '专属') + '.png';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+}
+</script>
+</body>
+</html>
